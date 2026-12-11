@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-verde: #16a34a;
+  --color-profundo: #14532d;
+  --color-crema: #f7f5ef;
+  --color-ambar: #f59e0b;
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-bricolage);
+}
+
+body {
+  background: #f7f5ef;
+  color: #14532d;
+}
+
+@keyframes entra {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.entra { animation: entra 0.45s cubic-bezier(.2,.8,.2,1) both; }
+
+@keyframes vuela {
+  0% { offset-distance: 0%; }
+  100% { offset-distance: 100%; }
+}
+.avion {
+  offset-path: path("M 40 60 Q 160 -10 280 90");
+  animation: vuela 1.4s ease-in-out forwards;
+}
+.tap { transition: transform .1s; }
+.tap:active { transform: scale(0.96); }
+
+input[type="range"].slider { -webkit-appearance: none; appearance: none; height: 14px; border-radius: 999px; background: #ffffff66; }
+input[type="range"].slider::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; border-radius: 999px; background: #fff; border: 4px solid #14532d; box-shadow: 0 2px 8px #0003; cursor: grab; }
+input[type="range"].slider::-moz-range-thumb { width: 30px; height: 30px; border-radius: 999px; background: #fff; border: 4px solid #14532d; cursor: grab; }
